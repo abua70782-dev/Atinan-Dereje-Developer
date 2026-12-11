@@ -43,7 +43,10 @@ body {
   overflow-x: hidden;
   transition: background-color 0.25s ease, color 0.25s ease;
 }
-
+body,html{
+  background-image:url("background.PNG");
+  background-repeat:no-repeat;
+}
 .container {
   width: 100%;
   max-width: 1200px;
