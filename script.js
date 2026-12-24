@@ -14,6 +14,31 @@ navMenu.querySelectorAll("a").forEach((link) => {
     navMenu.classList.remove("open");
   });
 });
+document.addEventListener("DOMContentLoaded", () => {
+  const filterButtons = document.querySelectorAll(".filter-btn");
+  const resourceCards = document.querySelectorAll(".resource-card");
+
+  filterButtons.forEach((button) => {
+    button.addEventListener("click", () => {
+      // Remove active class from all buttons and add to clicked one
+      filterButtons.forEach((btn) => btn.classList.remove("active"));
+      button.classList.add("active");
+
+      const selectedCategory = button.getAttribute("data-filter");
+
+      // Show or hide cards based on selected category
+      resourceCards.forEach((card) => {
+        const cardCategory = card.getAttribute("data-category");
+
+        if (selectedCategory === "all" || selectedCategory === cardCategory) {
+          card.classList.remove("hide");
+        } else {
+          card.classList.add("hide");
+        }
+      });
+    });
+  });
+});
 
 // =========================================================
 // 2. DARK MODE TOGGLE WITH LOCALSTORAGE MEMORY
